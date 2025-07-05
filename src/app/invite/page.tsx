@@ -42,7 +42,7 @@ export default async function InvitePage(props: InvitePageProps) {
           </div>
         </div>
 
-        <InviteLinkInput />
+        <InviteLinkInput inviteLink={inviteLink} />
 
         <Stats />
       </div>
