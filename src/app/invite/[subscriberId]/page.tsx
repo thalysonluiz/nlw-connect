@@ -1,8 +1,8 @@
 import Image from 'next/image'
 import logo from '@/assets/logo.svg'
+import { Ranking } from '../ranking'
+import { Stats } from '../stats'
 import { InviteLinkInput } from './invite-link-input'
-import { Ranking } from './ranking'
-import { Stats } from './stats'
 
 interface InvitePageProps {
   params: Promise<{
