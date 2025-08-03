@@ -7,6 +7,7 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { Button } from '@/components/button'
 import { InputField, InputIcon, InputRoot } from '@/components/input'
+import { subscribeToEvent } from '@/http/api'
 
 const subscriptionSchema = z.object({
   name: z.string().min(2, 'Digite seu nome completo'),
@@ -29,7 +30,7 @@ export function SubscriptionForm() {
 
   async function onSubscribe({ name, email }: SubscriptionSchema) {
     const referrer = searchParams.get('referrer')
-    const subscriberId = '6516b0f2-3c1d-4e8a-9f5b-6c7d8e9f0a1b' // This should be replaced with actual logic to create a subscriber
+    const {subscriberId} = await subscribeToEvent({ name, email}) 
 
     router.push(`/invite/${subscriberId}`)
   }
